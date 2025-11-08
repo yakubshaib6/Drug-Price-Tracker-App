@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Drug Price Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .search-container { margin-bottom: 20px; }
+        .search-container input[type=text] { padding: 10px; width: 300px; }
+        .search-container button { padding: 10px 15px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+        .results-info { margin-top: 10px; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>💊 Drug Price Tracker (₵)</h1>
+
+    <div class="nav">
+        <a href="{{ url_for('index') }}">Home (View All)</a>
+        <a href="{{ url_for('add_drug_route') }}">Add New Price</a>
+    </div>
+
+    <div class="search-container">
+        <form id="searchForm" method="GET" action="{{ url_for('search') }}">
+            <input type="text" id="searchInput" name="q" placeholder="Search drug name..." value="{{ search_query }}">
+            <button type="submit">Search</button>
+        </form>
+        {% if search_query %}
+            <div class="results-info">Showing results for: "{{ search_query }}"</div>
+        {% endif %}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Drug Name</th>
+                <th>Price (₵)</th>
+                <th>Date Added</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for drug in drugs %}
+            <tr>
+                <td>{{ drug.name }}</td>
+                <td>₵{{ "%.2f"|format(drug.price) }}</td>
+                <td>{{ drug.date_added }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No drugs found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        // Optional: Submit search on Enter key in the search box
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault(); // Prevent default form submission if needed differently
+                document.getElementById('searchForm').submit();
+            }
+        });
+    </script>
+</body>
+</html>

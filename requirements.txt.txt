@@ -1,0 +1,4 @@
+flask
+python-dotenv
+# Add any other packages your app needs, like:
+# requests

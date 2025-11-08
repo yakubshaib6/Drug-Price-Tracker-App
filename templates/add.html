@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Drug Price - Drug Price Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; }
+        .form-group input { width: 300px; padding: 8px; }
+        .submit-btn { padding: 10px 20px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1>Add New Drug Price</h1>
+
+    <div class="nav">
+        <a href="{{ url_for('index') }}">Home (View All)</a>
+        <a href="{{ url_for('add_drug_route') }}">Add New Price</a>
+    </div>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="name">Drug Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="price">Price (₵):</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" required>
+        </div>
+        <button type="submit" class="submit-btn">Add Price</button>
+    </form>
+
+</body>
+</html>
